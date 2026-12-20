@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a50000"><meta name="description" content="Berkah Benda Business Management System">
+<title>Berkah Benda | Management System</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo-berkah-benda.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><img src="logo-berkah-benda.png" alt="Logo Berkah Benda"><div><b>BERKAH BENDA</b><small>Business Management</small></div></div>
+ <div class="side-label">OVERVIEW</div>
+ <button class="nav-item active" data-page="dashboard"><i class="bi bi-grid-1x2"></i> Dashboard</button>
+ <button class="nav-item" data-page="analytics"><i class="bi bi-graph-up-arrow"></i> Analisis & Statistik</button>
+ <div class="side-label">OPERASIONAL</div>
+ <button class="nav-item" data-page="revenue"><i class="bi bi-cash-stack"></i> Omzet Harian</button>
+ <button class="nav-item" data-page="stock"><i class="bi bi-box-seam"></i> Barang Kosong</button>
+ <button class="nav-item" data-page="requests"><i class="bi bi-chat-square-text"></i> Request Pelanggan</button>
+ <button class="nav-item" data-page="issues"><i class="bi bi-exclamation-triangle"></i> Kendala Operasional</button>
+ <button class="nav-item" data-page="followups"><i class="bi bi-check2-square"></i> Tindak Lanjut</button>
+ <div class="side-label">MANAJEMEN</div>
+ <button class="nav-item" data-page="staff"><i class="bi bi-people"></i> Karyawan</button>
+ <button class="nav-item" data-page="sop"><i class="bi bi-journal-text"></i> SOP & Panduan</button>
+ <button class="nav-item" data-page="announcements"><i class="bi bi-megaphone"></i> Pengumuman</button>
+ <button class="nav-item" data-page="evaluation"><i class="bi bi-clipboard-data"></i> Evaluasi</button>
+ <div class="side-label">INTELLIGENCE</div>
+ <button class="nav-item" data-page="assistant"><i class="bi bi-stars"></i> AI Business Assistant</button>
+ <button class="nav-item" data-page="reports"><i class="bi bi-file-earmark-bar-graph"></i> Laporan & Ekspor</button>
+ <div class="side-label">SYSTEM</div>
+ <button class="nav-item" data-page="settings"><i class="bi bi-gear"></i> Integrasi & Pengaturan</button>
+ <div class="sidebar-foot"><span class="status-dot"></span> Mode lokal / demo siap digunakan</div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="icon-btn mobile-menu" id="menuBtn"><i class="bi bi-list"></i></button><div class="crumb"><span>BERKAH BENDA</span><b id="pageTitle">Dashboard</b></div><div class="top-actions"><label class="searchbox"><i class="bi bi-search"></i><input id="globalSearch" placeholder="Cari laporan, barang, menu..."></label><button class="icon-btn" id="notifyBtn" title="Notifikasi"><i class="bi bi-bell"></i><span class="notif-dot"></span></button><div class="profile"><div class="avatar">A</div><div><b>Administrator</b><small>Kepala Toko</small></div></div></div></header>
+<div class="content">
+<section class="page active" id="page-dashboard">
+ <div class="welcome"><div><p class="eyebrow">RINGKASAN OPERASIONAL</p><h1>Selamat datang, Kepala Toko</h1><p>Pantau kondisi toko dan tindak lanjuti laporan dalam satu tempat.</p></div><div class="date-chip"><i class="bi bi-calendar3"></i><span id="todayLabel"></span></div></div>
+ <div class="stat-grid" id="dashboardStats"></div>
+ <div class="grid-2">
+  <div class="panel"><div class="panel-head"><div><h3>Tren omzet</h3><p>Rekap omzet berdasarkan tanggal input</p></div><button class="text-btn" data-goto="analytics">Lihat analisis <i class="bi bi-arrow-right"></i></button></div><div class="chart-wrap"><canvas id="revenueChart"></canvas></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>Kondisi omzet</h3><p>Klasifikasi otomatis dari standar yang diatur</p></div></div><div id="conditionSummary" class="condition-list"></div><div class="note">Kategori dihitung dari omzet, bukan dipilih oleh karyawan. Jika data pembanding belum cukup, sistem menampilkan “Belum cukup data”.</div></div>
+ </div>
+ <div class="grid-2">
+  <div class="panel"><div class="panel-head"><div><h3>Laporan terbaru</h3><p>Masukan dari form karyawan</p></div><button class="text-btn" data-goto="stock">Lihat semua</button></div><div id="recentReports" class="list"></div></div>
+  <div class="panel"><div class="panel-head"><div><h3>Perlu perhatian</h3><p>Laporan yang belum selesai</p></div><button class="text-btn" data-goto="followups">Buka tindak lanjut</button></div><div id="pendingList" class="list"></div></div>
+ </div>
+</section>
+<section class="page" id="page-analytics"><div class="page-heading"><div><p class="eyebrow">INTELIJEN BISNIS</p><h1>Analisis & Statistik</h1><p>Bandingkan omzet dan lihat pola berdasarkan data historis.</p></div><button class="primary-btn" data-goto="revenue"><i class="bi bi-plus-lg"></i> Input omzet</button></div>
+ <div class="filter-row"><label>Dari tanggal<input type="date" id="analyticsFrom"></label><label>Sampai tanggal<input type="date" id="analyticsTo"></label><button class="secondary-btn" id="applyAnalytics">Terapkan filter</button></div>
+ <div class="stat-grid" id="analyticsStats"></div>
+ <div class="panel"><div class="panel-head"><div><h3>Perkembangan omzet</h3><p>Omzet aktual berdasarkan rentang tanggal</p></div></div><div class="chart-wrap tall"><canvas id="analyticsChart"></canvas></div></div>
+ <div class="grid-2"><div class="panel"><h3>Distribusi kondisi omzet</h3><div id="conditionBreakdown"></div></div><div class="panel"><h3>Catatan dan pola</h3><div id="analyticsInsights" class="insight-list"></div></div></div>
+</section>
+<section class="page" id="page-revenue"><div class="page-heading"><div><p class="eyebrow">OPERASIONAL</p><h1>Omzet Harian</h1><p>Catat omzet dan kejadian faktual toko. Karyawan mengisi omzet; sistem menentukan kategorinya.</p></div><button class="primary-btn" id="addRevenue"><i class="bi bi-plus-lg"></i> Tambah omzet</button></div><div class="panel"><div class="table-toolbar"><input class="table-search" id="revenueSearch" placeholder="Cari tanggal atau catatan..."><button class="secondary-btn" id="exportRevenue"><i class="bi bi-download"></i> Ekspor CSV</button></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Omzet</th><th>Kategori otomatis</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody id="revenueTable"></tbody></table></div></div></section>
+<section class="page" id="page-stock"><div class="page-heading"><div><p class="eyebrow">LAPORAN KARYAWAN</p><h1>Barang Kosong</h1><p>Kelola barang habis atau stok yang perlu segera diperiksa.</p></div><button class="primary-btn" data-add-report="stock"><i class="bi bi-plus-lg"></i> Tambah laporan</button></div><div class="panel"><div class="table-toolbar"><input class="table-search" id="stockSearch" placeholder="Cari nama barang..."><select id="stockStatus"><option value="">Semua status</option><option>Baru</option><option>Diproses</option><option>Dipesan</option><option>Selesai</option><option>Ditolak</option></select></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Barang</th><th>Jumlah</th><th>Pelapor</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="stockTable"></tbody></table></div></div></section>
+<section class="page" id="page-requests"><div class="page-heading"><div><p class="eyebrow">SUARA PELANGGAN</p><h1>Request Pelanggan</h1><p>Catat produk yang dicari pelanggan tetapi belum tersedia.</p></div><button class="primary-btn" data-add-report="request"><i class="bi bi-plus-lg"></i> Tambah request</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Produk diminta</th><th>Frekuensi</th><th>Pelapor</th><th>Keputusan</th><th>Aksi</th></tr></thead><tbody id="requestTable"></tbody></table></div></div></section>
+<section class="page" id="page-issues"><div class="page-heading"><div><p class="eyebrow">PENGENDALIAN</p><h1>Kendala Operasional</h1><p>Catat masalah, kronologi, prioritas, dan penyelesaian.</p></div><button class="primary-btn" data-add-report="issue"><i class="bi bi-plus-lg"></i> Catat kendala</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Masalah</th><th>Prioritas</th><th>Pelapor</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="issueTable"></tbody></table></div></div></section>
+<section class="page" id="page-followups"><div class="page-heading"><div><p class="eyebrow">PENGAMBILAN KEPUTUSAN</p><h1>Tindak Lanjut</h1><p>Semua laporan yang membutuhkan keputusan atau penyelesaian.</p></div></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Jenis</th><th>Ringkasan</th><th>Tanggal</th><th>Status</th><th>Catatan admin</th><th>Aksi</th></tr></thead><tbody id="followupTable"></tbody></table></div></div></section>
+<section class="page" id="page-staff"><div class="page-heading"><div><p class="eyebrow">MANAJEMEN TIM</p><h1>Karyawan</h1><p>Daftar karyawan dan ringkasan kontribusi laporan.</p></div><button class="primary-btn" id="addStaff"><i class="bi bi-plus-lg"></i> Tambah karyawan</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Peran</th><th>Total laporan</th><th>Terakhir aktif</th><th>Aksi</th></tr></thead><tbody id="staffTable"></tbody></table></div></div></section>
+<section class="page" id="page-sop"><div class="page-heading"><div><p class="eyebrow">PUSAT PENGETAHUAN</p><h1>SOP & Panduan</h1><p>Satukan panduan kerja gudang, minyak, gas, kasir, dan operasional toko.</p></div><button class="primary-btn" id="addSop"><i class="bi bi-plus-lg"></i> Tambah SOP</button></div><div class="card-grid" id="sopCards"></div></section>
+<section class="page" id="page-announcements"><div class="page-heading"><div><p class="eyebrow">KOMUNIKASI INTERNAL</p><h1>Pengumuman</h1><p>Informasi toko yang dapat dibagikan ke grup WhatsApp.</p></div><button class="primary-btn" id="addAnnouncement"><i class="bi bi-plus-lg"></i> Buat pengumuman</button></div><div id="announcementList" class="card-grid"></div></section>
+<section class="page" id="page-evaluation"><div class="page-heading"><div><p class="eyebrow">PEMBINAAN TIM</p><h1>Evaluasi & Teguran</h1><p>Catatan internal yang bersifat privat dan hanya untuk admin.</p></div><button class="primary-btn" id="addEvaluation"><i class="bi bi-plus-lg"></i> Catat evaluasi</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Karyawan</th><th>Jenis</th><th>Catatan kejadian</th><th>Tindak lanjut</th><th>Aksi</th></tr></thead><tbody id="evaluationTable"></tbody></table></div></div></section>
+<section class="page" id="page-assistant"><div class="page-heading"><div><p class="eyebrow">BUSINESS INTELLIGENCE</p><h1>AI Business Assistant</h1><p>Ajukan pertanyaan tentang data toko. Mode lokal menggunakan analisis ringkas berbasis data tersimpan.</p></div></div><div class="chat-panel"><div class="chat-head"><div class="ai-avatar"><i class="bi bi-stars"></i></div><div><b>Asisten Berkah Benda</b><small>Analisis berdasarkan data aplikasi</small></div><span class="pill green">Siap</span></div><div id="chatMessages" class="chat-messages"><div class="chat-bubble bot">Halo! Saya bisa membantu merangkum omzet, barang kosong, request pelanggan, dan laporan yang belum selesai. Tanyakan sesuatu untuk memulai.</div></div><div class="suggestions"><button data-question="Bagaimana ringkasan omzet bulan ini?">Ringkasan omzet bulan ini</button><button data-question="Barang apa yang paling sering kosong?">Barang sering kosong</button><button data-question="Apa yang harus segera ditindaklanjuti?">Prioritas tindak lanjut</button></div><form id="chatForm" class="chat-input"><input id="chatQuestion" placeholder="Tanyakan kondisi operasional toko..."><button class="primary-btn"><i class="bi bi-send"></i></button></form><p class="muted tiny">AI eksternal belum tersambung. Untuk jawaban generatif, hubungkan endpoint AI aman melalui backend pada Pengaturan.</p></div></section>
+<section class="page" id="page-reports"><div class="page-heading"><div><p class="eyebrow">PELAPORAN</p><h1>Laporan & Ekspor</h1><p>Unduh ringkasan data untuk arsip dan evaluasi.</p></div></div><div class="card-grid"><div class="feature-card"><i class="bi bi-filetype-csv"></i><h3>Ekspor omzet</h3><p>Unduh riwayat omzet ke CSV yang dapat dibuka di Excel.</p><button class="secondary-btn" id="exportAllRevenue">Unduh CSV</button></div><div class="feature-card"><i class="bi bi-printer"></i><h3>Cetak ringkasan</h3><p>Cetak halaman ringkasan operasional untuk dokumentasi.</p><button class="secondary-btn" id="printReport">Cetak laporan</button></div><div class="feature-card"><i class="bi bi-database-check"></i><h3>Backup data</h3><p>Simpan seluruh data lokal sebagai file JSON.</p><button class="secondary-btn" id="backupData">Backup JSON</button></div><div class="feature-card"><i class="bi bi-arrow-clockwise"></i><h3>Pulihkan data</h3><p>Impor file backup JSON sebelumnya.</p><input type="file" id="restoreFile" accept=".json,application/json"></div></div></section>
+<section class="page" id="page-settings"><div class="page-heading"><div><p class="eyebrow">KONFIGURASI SISTEM</p><h1>Integrasi & Pengaturan</h1><p>Atur sumber data, standar klasifikasi omzet, dan tautan formulir karyawan.</p></div></div>
+ <div class="grid-2"><div class="panel"><h3>Standar omzet otomatis</h3><p class="muted">Ambang awal dapat diubah sesuai pola omzet toko. Gunakan data historis sebelum menetapkan standar final.</p><form id="thresholdForm" class="form-stack"><label>Batas bawah normal (Rp)<input type="number" id="lowThreshold" min="0" required></label><label>Batas bawah ramai (Rp)<input type="number" id="highThreshold" min="0" required></label><label>Minimal hari data pembanding<input type="number" id="minDays" min="1" max="90" required></label><button class="primary-btn">Simpan standar</button></form></div>
+ <div class="panel"><h3>Integrasi Google</h3><p class="muted">Tempel URL Web App Google Apps Script setelah backend dipublikasikan.</p><form id="integrationForm" class="form-stack"><label>Apps Script Web App URL<input type="url" id="scriptUrl" placeholder="https://script.google.com/macros/s/.../exec"></label><label>Link Google Form laporan<input type="url" id="formReportUrl" placeholder="https://forms.gle/..."></label><label>Link Google Form omzet<input type="url" id="formRevenueUrl" placeholder="https://forms.gle/..."></label><button class="primary-btn">Simpan integrasi</button></form><button class="secondary-btn" id="syncGoogle" type="button"><i class="bi bi-arrow-repeat"></i> Sinkronkan sekarang</button><div class="integration-state" id="integrationState">Belum dikonfigurasi — aplikasi berjalan dalam mode lokal.</div></div></div>
+ <div class="panel"><h3>Data & keamanan</h3><p class="muted">Data demo tersimpan di browser perangkat ini. Untuk penggunaan banyak perangkat, sambungkan Google Sheets melalui Apps Script dan siapkan autentikasi admin.</p><div class="button-row"><button class="secondary-btn" id="copyFormLinks">Salin link form</button><button class="danger-btn" id="resetDemo">Reset data demo</button></div></div>
+</section>
+</div></main></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Tambah data</h3><button class="icon-btn" id="closeModal"><i class="bi bi-x-lg"></i></button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>

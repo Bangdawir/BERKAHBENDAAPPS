@@ -1,0 +1,16 @@
+{
+  "name": "Berkah Benda Management System",
+  "short_name": "Berkah Benda",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#a50000",
+  "icons": [
+    {
+      "src": "logo-berkah-benda.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
